@@ -34,8 +34,8 @@ html[lang="ja"]{--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragin
 html[lang="zh-CN"]{--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--display:"B Display",var(--sans)}
 /* 사이트에 직접 넣은 웹 글꼴 (외부 서버 아님 · SIL OFL) — _build/templates/fonts.py 가 매장에서 쓰는 글자만 남겨 만들고 ?v= 를 붙인다
    B Sans = Noto Sans KR (가변 굵기) · B Display = Montserrat (영문·숫자·기호만, 가변 굵기) */
-@font-face{font-family:"B Sans";src:url(/fonts/b-sans.woff2?v=f67bfe92) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"B Display";src:url(/fonts/b-display.woff2?v=cbda066c) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026}
+@font-face{font-family:"B Sans";src:url(/fonts/b-sans.woff2?v=a8cedb15) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"B Display";src:url(/fonts/b-display.woff2?v=9a52ea02) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026}
 @media(min-width:1024px){:root{--pad:40px}}
 
 /* ===== 기본 ===== */
@@ -450,6 +450,10 @@ html[lang="ja"] body{word-break:auto-phrase}
 /* 시술 페이지 소개 사진도 윗머리 기준 (2026-10-22) */
 .service-intro img{object-position:50% 0}
 
+/* 시술 페이지 「고르는 법」 간격 (B안, 2026-12-14) */
+.svc-guide{padding-bottom:72px}
+.svc-guide .sec-head{margin-bottom:26px}
+
 /* ▼ designer_extras (자동 삽입 — 직접 고치지 말 것, _build/designer_extras.py) */
 .designer-jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
 .designer-jump a{display:inline-block;padding:7px 15px;border:1px solid var(--line);border-radius:100px;background:var(--bg-card);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
@@ -504,4 +508,9 @@ html[lang="ja"] body{word-break:auto-phrase}
 .svc-works .pf-row li{flex-basis:44%}
 .svc-works .pf-item img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
 @media(min-width:720px){.svc-works .pf-row li{flex-basis:23%}}
+.svc-guide ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.svc-guide li{background:var(--bg-card);border:1px solid var(--line-soft);padding:20px 22px}
+.svc-guide h3{font-size:16px;line-height:1.5;color:var(--accent-dark);margin-bottom:8px}
+.svc-guide li p{font-size:14.5px;line-height:1.75}
+@media(min-width:900px){.svc-guide ol{grid-template-columns:repeat(3,1fr)}}
 /* ▲ designer_extras */
